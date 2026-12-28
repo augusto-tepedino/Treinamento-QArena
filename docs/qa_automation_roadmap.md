@@ -93,10 +93,10 @@ tests/
 
 #### 📦 **3.4: Orders (`Meus Pedidos`)**
 
-- [ ] **Empty Orders State:** Access `/app/pedidos` with a user account with no past purchases ➔ Assert empty orders placeholder message and link to store.
-- [ ] **Order History Listing:** Complete checkout flow ➔ Assert new order appears in order history list with correct order ID, date, status, and total price.
-- [ ] **Order Status Badge Verification:** Assert status badge rendering (e.g., `"Concluído"`, `"Em processamento"`, or `"Cancelado"`).
-- [ ] **Multiple Orders Sorting & Ordering:** Create multiple purchases ➔ Assert orders are listed chronologically with the most recent order displayed first.
+- [x] **Empty Orders State:** Access `/app/pedidos` with a user account with no past purchases ➔ Assert empty orders placeholder message and link to store.
+- [x] **Order History Listing:** Complete checkout flow ➔ Assert new order appears in order history list with correct order ID, date, status, and total price.
+- [x] **Order Status Badge Verification:** Assert status badge rendering (e.g., `"Concluído"`, `"Em processamento"`, or `"Cancelado"`).
+- [x] **Multiple Orders Sorting & Ordering:** Create multiple purchases ➔ Assert orders are listed chronologically with the most recent order displayed first.
 
 ---
 

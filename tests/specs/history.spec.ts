@@ -59,5 +59,46 @@ test.describe('user with order history', () => {
     }
   })
 
+  test('Filter order by "Processando" status', async ({ app }) => {
+    const status = 'Processando'
+    await app.history.filterByStatus(status)
+
+    const allOrdersStatusLocator = await app.history.getAllOrderStatus()
+    for (const orderStatus of allOrdersStatusLocator) {
+      await expect(orderStatus).toContainText(status)
+    }
+  })
+
+  test('Filter order by "Enviado" status', async ({ app }) => {
+    const status = 'Enviado'
+    await app.history.filterByStatus(status)
+
+    const allOrdersStatusLocator = await app.history.getAllOrderStatus()
+    for (const orderStatus of allOrdersStatusLocator) {
+      await expect(orderStatus).toContainText(status)
+    }
+  })
+
+  test('Filter order by "Entregue" status', async ({ app }) => {
+    const status = 'Entregue'
+    await app.history.filterByStatus(status)
+
+    const allOrdersStatusLocator = await app.history.getAllOrderStatus()
+    for (const orderStatus of allOrdersStatusLocator) {
+      await expect(orderStatus).toContainText(status)
+    }
+  })
+
+  test('Display orders from newest to oldest', async ({ app }) => {
+    test.fail(true, 'EXPECTED BUG (PED-02): Orders are listed oldest-to-newest instead of newest-to-oldest (Training bug).')
+
+    const orderNumbers = await app.history.getDisplayedOrderNumbers()
+    expect(orderNumbers.length).toBeGreaterThan(1)
+
+    for (let i = 0; i < orderNumbers.length - 1; i++) {
+      expect(orderNumbers[i]).toBeGreaterThan(orderNumbers[i + 1])
+    }
+  })
+
 })
 
