@@ -23,9 +23,14 @@ export const USERS = {
     email: 'usuario.orders@qazero.com',
     password: 'Qa@123456',
   },
+  lowCreditUser: {
+    email: 'usuario.lowcredit@qazero.com',
+    password: 'Qa@123456',
+  },
 } as const
 
 export const STORAGE_STATE = {
   validUser: 'playwright/.auth/user.json',
   ordersUser: 'playwright/.auth/orders-user.json',
+  lowCreditUser: 'playwright/.auth/low-credit-user.json',
 } as const

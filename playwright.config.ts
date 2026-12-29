@@ -48,12 +48,16 @@ export default defineConfig({
       testMatch: /.*auth\.orders\.setup\.ts/,
     },
     {
+      name: 'setup:lowCredit',
+      testMatch: /.*auth\.lowCredit\.setup\.ts/,
+    },
+    {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
         storageState: STORAGE_STATE.validUser,
       },
-      dependencies: ['setup:user', 'setup:orders'],
+      dependencies: ['setup:user', 'setup:orders', 'setup:lowCredit'],
     },
   ],
 

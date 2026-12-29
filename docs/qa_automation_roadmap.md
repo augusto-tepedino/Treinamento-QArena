@@ -98,6 +98,17 @@ tests/
 - [x] **Order Status Badge Verification:** Assert status badge rendering (e.g., `"Concluído"`, `"Em processamento"`, or `"Cancelado"`).
 - [x] **Multiple Orders Sorting & Ordering:** Create multiple purchases ➔ Assert orders are listed chronologically with the most recent order displayed first.
 
+#### 🎟️ **3.5: Checkout & Coupons (`Cupom e Checkout`)**
+
+- [x] **Coupon Calculation & Removal:** Validate high-risk pricing logic — apply `QA10` (10% discount), remove coupon (restores subtotal), and reject invalid/expired codes.
+- [x] **Checkout Financial Guardrails:** Block purchase when QA credit balance is insufficient and prevent duplicate orders on rapid double-submit.
+- [x] **Discounted Order Total Persistence:** Complete checkout with an active coupon ➔ Assert the discounted total paid carries over to `/app/pedidos`.
+
+#### 🛠️ **3.6: Tech Debt & Test Fixes**
+
+- [ ] **Order History Multi-Item Assertion Fix:** Update `validateOrderHistory()` in `historyActions.ts` to loop through all items in `itemList` instead of only `itemList[0]`.
+- [ ] **Retire Legacy `HomePage` POM:** Replace the remaining `HomePage` usages in `login.spec.ts` / `cadastro.spec.ts` via `app.navigation` and remove unused `tests/pages/` & `tests/components/` _(deferring low-ROI cosmetic locator refactors)_.
+
 ---
 
 ### ⏳ **Phase 4: QArena Specific — Bug Verification & Exploratory Automation**

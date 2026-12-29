@@ -9,6 +9,13 @@ export function createCheckoutActions(page: Page) {
   const shopHeading = page.getByRole('heading', { name: 'Loja' })
   const checkoutHeading = page.getByRole('heading', { name: 'Checkout' })
   const orderCompletedHeader = page.getByRole('heading', { name: 'Pedido realizado' })
+  const couponInput = page.getByTestId('checkout-input-cupom')
+  const applyCouponBtn = page.getByTestId('checkout-btn-aplicar-cupom')
+  const checkoutTotal = page.getByTestId('checkout-total')
+  const availableCredits = page.getByTestId('checkout-creditos-disponiveis')
+  const finalizeBtn = page.getByTestId('checkout-btn-finalizar')
+  const orderSuccessContainer = page.getByTestId('checkout-sucesso')
+  const orderNumber = page.getByTestId('checkout-numero-pedido')
 
   return {
     elements: {
@@ -17,7 +24,18 @@ export function createCheckoutActions(page: Page) {
       totalValue,
       shopHeading,
       checkoutHeading,
-      orderCompletedHeader
+      orderCompletedHeader,
+      couponInput,
+      applyCouponBtn,
+      checkoutTotal,
+      availableCredits,
+      finalizeBtn,
+      orderSuccessContainer,
+      orderNumber,
+    },
+
+    async goto() {
+      await page.goto('/app/checkout')
     },
 
     getProductCard(productName: string) {
@@ -47,6 +65,11 @@ export function createCheckoutActions(page: Page) {
 
     async finalizePurchase() {
       await btnFinalizePurchase.click()
+    },
+
+    async applyCoupon(code: string) {
+      await couponInput.fill(code)
+      await applyCouponBtn.click()
     },
   }
 }

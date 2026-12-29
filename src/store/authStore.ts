@@ -112,6 +112,20 @@ const usuariosSeed: Usuario[] = [
     contaSuspensa: false,
     criadoEm: '2026-01-01T00:00:00.000Z',
   },
+  {
+    id: 'seed-6',
+    nome: 'Usuário Pouco Crédito',
+    email: 'usuario.lowcredit@qazero.com',
+    cpf: '678.901.234-69',
+    telefone: '(11) 96789-0123',
+    senha: 'Qa@123456',
+    numeroConta: 'QA-0006',
+    creditos: 10,
+    bloqueado: false,
+    permissao: true,
+    contaSuspensa: false,
+    criadoEm: '2026-01-01T00:00:00.000Z',
+  },
 ]
 
 export const useAuthStore = create<AuthState>()(
@@ -119,7 +133,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       usuarios: usuariosSeed,
       usuarioLogado: null,
-      proximoNumeroConta: 6,
+      proximoNumeroConta: 7,
 
       cadastrar: (dados) => {
         const estado = get()
