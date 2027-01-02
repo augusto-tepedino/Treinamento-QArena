@@ -10,12 +10,16 @@ export function createCheckoutActions(page: Page) {
   const checkoutHeading = page.getByRole('heading', { name: 'Checkout' })
   const orderCompletedHeader = page.getByRole('heading', { name: 'Pedido realizado' })
   const couponInput = page.getByTestId('checkout-input-cupom')
-  const applyCouponBtn = page.getByTestId('checkout-btn-aplicar-cupom')
+  const aplicarCupomButton = page.getByTestId('checkout-btn-aplicar-cupom')
   const checkoutTotal = page.getByTestId('checkout-total')
   const availableCredits = page.getByTestId('checkout-creditos-disponiveis')
   const finalizeBtn = page.getByTestId('checkout-btn-finalizar')
   const orderSuccessContainer = page.getByTestId('checkout-sucesso')
   const orderNumber = page.getByTestId('checkout-numero-pedido')
+  const valorDesconto = page.getByTestId('checkout-desconto')
+  const valorTotal = page.getByTestId('checkout-total')
+  const removerCupomButton = page.getByRole('button', { name: 'Remover cupom' })
+  const appliedCoupon = page.getByTestId('checkout-cupom-aplicado')
 
   return {
     elements: {
@@ -26,12 +30,16 @@ export function createCheckoutActions(page: Page) {
       checkoutHeading,
       orderCompletedHeader,
       couponInput,
-      applyCouponBtn,
+      aplicarCupomButton,
       checkoutTotal,
       availableCredits,
       finalizeBtn,
       orderSuccessContainer,
       orderNumber,
+      valorDesconto,
+      valorTotal,
+      removerCupomButton,
+      appliedCoupon
     },
 
     async goto() {
@@ -54,11 +62,6 @@ export function createCheckoutActions(page: Page) {
       return page.getByTestId(`carrinho-subtotal-${productSlug}`)
     },
 
-    async addProductToCart(productName: string) {
-      const card = this.getProductCard(productName)
-      await card.getByRole('button', { name: 'Adicionar' }).click()
-    },
-
     async goToCheckout() {
       await btnGoToCheckout.click()
     },
@@ -69,7 +72,7 @@ export function createCheckoutActions(page: Page) {
 
     async applyCoupon(code: string) {
       await couponInput.fill(code)
-      await applyCouponBtn.click()
+      await aplicarCupomButton.click()
     },
   }
 }

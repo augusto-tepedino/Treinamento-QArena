@@ -6,6 +6,7 @@ test.use({ storageState: STORAGE_STATE.validUser })
 test.describe('Checkout Flow', () => {
   const product = {
     name: 'Caneca Bug Hunter',
+    price: 39.90,
     priceUX: 'R$ 39,90',
     slug: 'caneca-bug-hunter',
   }
@@ -22,7 +23,7 @@ test.describe('Checkout Flow', () => {
     await expect(page.getByText(product.name)).toBeVisible()
 
     // Add product to cart
-    await app.checkout.addProductToCart(product.name)
+    await app.loja.AdicionarProdutoCarrinho({ name: product.name, amount: 1 })
 
     // Verify Toast and Cart Badge count
     await expect(app.checkout.getToast(product.name)).toBeVisible()
@@ -56,6 +57,50 @@ test.describe('Checkout Flow', () => {
     await expect(app.checkout.elements.orderCompletedHeader).toBeVisible()
     await expect(app.sidebar.elements.userCreditsBadge).toHaveText('960.1')
   })
+
+  test('Perform checkout happy path with coupon', async ({ app, page }) => {
+    // Navigate to Store
+    await app.sidebar.goToLoja()
+    await expect(page).toHaveURL('/app/loja')
+    await expect(app.checkout.elements.shopHeading).toBeVisible()
+    await expect(page.getByText(product.name)).toBeVisible()
+
+    // Add product to cart
+    await app.loja.AdicionarProdutoCarrinho({ name: product.name, amount: 2 })
+
+    // Verify Toast and Cart Badge count
+    await app.sidebar.validateCartBadgeCount(2)
+
+    // Navigate to Cart
+    await app.sidebar.goToCarrinho()
+    await expect(page).toHaveURL('/app/carrinho')
+
+    // Verify Cart Item details
+    await expect(app.checkout.elements.cartItems.locator('p', { hasText: product.name })).toBeVisible()
+    await expect(app.checkout.elements.cartItems.getByText((product.price * 2).toString().replace('.', ','), { exact: true })).toBeVisible()
+    await expect(app.checkout.getCartItemQuantity(product.slug)).toHaveText('2')
+
+    // Proceed to Checkout
+    await app.carrinho.elements.checkoutButton.click()
+    await expect(page).toHaveURL('/app/checkout')
+    await app.checkout.elements.couponInput.fill('QA10')
+    await app.checkout.elements.aplicarCupomButton.click()
+    await expect(app.checkout.elements.appliedCoupon).toBeVisible()
+    await expect(app.checkout.elements.checkoutHeading).toBeVisible()
+    await expect(app.checkout.elements.summarySection).toBeVisible()
+
+    // Verify Summary details
+    await expect(app.checkout.elements.summarySection.getByText(product.name)).toBeVisible()
+    await expect(app.checkout.elements.summarySection.getByText(product.priceUX)).toBeVisible()
+    await expect(app.checkout.elements.totalValue).toContainText(product.priceUX)
+
+    // Finalize Purchase
+    await app.checkout.finalizePurchase()
+
+    // Confirm Order Completed & Credits updated
+    await expect(app.checkout.elements.orderCompletedHeader).toBeVisible()
+    await expect(app.sidebar.elements.userCreditsBadge).toHaveText('960.1')
+  })
 })
 
 test.describe('Coupons', () => {
@@ -72,49 +117,38 @@ test.describe('Coupons', () => {
     await page.goto('/app/checkout')
   })
 
-  test('Apply QA10 coupon', async ({ app, page }) => {
+  test('Apply QA10 coupon', async ({ app }) => {
     test.fail(true, 'EXPECTED BUG: test fails as the QA10 is NOT applied correctly, as it gives 5% discount instead of 10 (Training bug)')
     const expectedDiscount = Number((product.price * 0.1).toFixed(2))
     const expectedFinalPrice = product.price - expectedDiscount
 
-    const cupomField = page.getByPlaceholder('Código do cupom')
-    const applicarCupomButton = page.getByRole('button', { name: 'Aplicar' })
-    const valorDesconto = page.getByTestId('checkout-desconto')
-    const valorTotal = page.getByTestId('checkout-total')
+    await app.checkout.elements.couponInput.fill('QA10')
+    await app.checkout.elements.aplicarCupomButton.click()
 
-    await cupomField.fill('QA10')
-    await applicarCupomButton.click()
-
-    await expect(page.getByTestId('checkout-cupom-aplicado')).toBeVisible()
-    await expect(valorDesconto).toContainText(expectedDiscount.toFixed(2).replace('.', ','))
-    await expect(valorTotal).toContainText(expectedFinalPrice.toFixed(2).replace('.', ','))
+    await expect(app.checkout.elements.appliedCoupon).toBeVisible()
+    await expect(app.checkout.elements.valorDesconto).toContainText(expectedDiscount.toFixed(2).replace('.', ','))
+    await expect(app.checkout.elements.valorTotal).toContainText(expectedFinalPrice.toFixed(2).replace('.', ','))
   })
 
-  test('Apply BEMVINDO15 coupon', async ({ app, page }) => {
+  test('Apply BEMVINDO15 coupon', async ({ app }) => {
     const expectedDiscount = Number((product.price * 0.15).toFixed(2))
     const expectedFinalPrice = product.price - expectedDiscount
 
-    const cupomField = page.getByPlaceholder('Código do cupom')
-    const applicarCupomButton = page.getByRole('button', { name: 'Aplicar' })
-    const valorDesconto = page.getByTestId('checkout-desconto')
-    const valorTotal = page.getByTestId('checkout-total')
+    await app.checkout.elements.couponInput.fill('BEMVINDO15')
+    await app.checkout.elements.aplicarCupomButton.click()
 
-    await cupomField.fill('BEMVINDO15')
-    await applicarCupomButton.click()
+    await expect(app.checkout.elements.appliedCoupon).toBeVisible()
+    await expect(app.checkout.elements.valorDesconto).toContainText(expectedDiscount.toFixed(2).replace('.', ','))
+    await expect(app.checkout.elements.valorTotal).toContainText(expectedFinalPrice.toFixed(2).replace('.', ','))
 
-    await expect(page.getByTestId('checkout-cupom-aplicado')).toBeVisible()
-    await expect(valorDesconto).toContainText(expectedDiscount.toFixed(2).replace('.', ','))
-    await expect(valorTotal).toContainText(expectedFinalPrice.toFixed(2).replace('.', ','))
+    await app.history.goto()
   })
 
   test('Apply PROMOEXPIRADA coupon', async ({ app, page }) => {
     test.fail(true, 'EXPECTED BUG: test fails as the PROMOEXPIRADA is expired and should be showing a "Cupom Expirado" message (Training bug)')
 
-    const cupomField = page.getByPlaceholder('Código do cupom')
-    const applicarCupomButton = page.getByRole('button', { name: 'Aplicar' })
-
-    await cupomField.fill('PROMOEXPIRADA')
-    await applicarCupomButton.click()
+    await app.checkout.elements.couponInput.fill('PROMOEXPIRADA')
+    await app.checkout.elements.aplicarCupomButton.click()
 
     await expect(page.getByText('CUPOM EXPIRADO')).toBeVisible()
   })
@@ -122,11 +156,8 @@ test.describe('Coupons', () => {
   test('Apply INEXISTENT coupon', async ({ app, page }) => {
     test.fail(true, 'EXPECTED BUG: test fails as no message about an INEXISTENT coupon not existing')
 
-    const cupomField = page.getByPlaceholder('Código do cupom')
-    const applicarCupomButton = page.getByRole('button', { name: 'Aplicar' })
-
-    await cupomField.fill('INEXISTENT')
-    await applicarCupomButton.click()
+    await app.checkout.elements.couponInput.fill('INEXISTENT')
+    await app.checkout.elements.aplicarCupomButton.click()
 
     await expect(page.getByText('CUPOM INEXISTENTE')).toBeVisible()
   })
@@ -134,19 +165,13 @@ test.describe('Coupons', () => {
   test('Apply and remove coupon', async ({ app, page }) => {
     test.fail(true, "EXPECTED BUG: test fails as the removal of a coupon doesn't clean the discount (Training bug)")
 
-    const cupomField = page.getByPlaceholder('Código do cupom')
-    const applicarCupomButton = page.getByRole('button', { name: 'Aplicar' })
-    const removerCupomButton = page.getByRole('button', { name: 'Remover cupom' })
-    const valorDesconto = page.getByTestId('checkout-desconto')
-    const valorTotal = page.getByTestId('checkout-total')
-
-    await cupomField.fill('BEMVINDO15')
-    await applicarCupomButton.click()
-    await removerCupomButton.click()
+    await app.checkout.elements.couponInput.fill('BEMVINDO15')
+    await app.checkout.elements.aplicarCupomButton.click()
+    await app.checkout.elements.removerCupomButton.click()
 
     await expect(page.getByTestId('checkout-cupom-aplicado')).toBeHidden()
-    await expect(valorDesconto).toHaveText('-R$ 0,00')
-    await expect(valorTotal).toHaveText(product.priceUX)
+    await expect(app.checkout.elements.valorDesconto).toHaveText('-R$ 0,00')
+    await expect(app.checkout.elements.valorTotal).toHaveText(product.priceUX)
   })
 
 })

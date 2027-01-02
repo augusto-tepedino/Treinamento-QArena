@@ -8,7 +8,7 @@ Ambiente fictício. Todos os dados, produtos e pedidos são simulados para fins 
 
 **Site publicado:** [qarenaqa.vercel.app](https://qarenaqa.vercel.app)
 
-> [!NOTE]
+> [!NOTA]
 > **Repositório de Treino e Evolução em QA:** Esta cópia do **QArena** é utilizada exclusivamente para estudo e prática de Engenharia de Qualidade — incluindo automação E2E com **Playwright**, evolução arquitetural com adição de **Backend** e **testes automatizados de API/BE**. O projeto original pertence a [Andreline Lira](https://github.com/andreline) (**QA do Zero**).
 
 ## O que é
@@ -17,16 +17,16 @@ O QArena simula uma loja fictícia com cadastro, login, carrinho, cupom, checkou
 
 ## Laboratórios
 
-| Tela | Bugs plantados |
-| --- | --- |
-| Cadastro | 6 |
-| Login | 6 |
-| Loja | 3 |
-| Carrinho | 3 |
-| Cupom e Checkout | 7 |
-| Perfil do Usuário | 4 |
-| Meus Pedidos | 4 |
-| **Total** | **33** |
+| Tela              | Bugs plantados |
+| ----------------- | -------------- |
+| Cadastro          | 6              |
+| Login             | 6              |
+| Loja              | 3              |
+| Carrinho          | 3              |
+| Cupom e Checkout  | 7              |
+| Perfil do Usuário | 4              |
+| Meus Pedidos      | 4              |
+| **Total**         | **33**         |
 
 O gabarito completo (com aviso de spoiler) fica na página **Central de Bugs**, dentro do próprio site.
 
@@ -44,19 +44,19 @@ O gabarito completo (com aviso de spoiler) fica na página **Central de Bugs**, 
 
 ## Stack
 
-| Camada | Tecnologia |
-| --- | --- |
-| Build | Vite |
-| UI | React 19 |
-| Linguagem | TypeScript |
-| Estilo | Tailwind CSS v4 |
-| Rotas | React Router v7 |
-| Estado | Zustand (com persistência em `localStorage`) |
-| Deploy | Vercel |
+| Camada    | Tecnologia                                   |
+| --------- | -------------------------------------------- |
+| Build     | Vite                                         |
+| UI        | React 19                                     |
+| Linguagem | TypeScript                                   |
+| Estilo    | Tailwind CSS v4                              |
+| Rotas     | React Router v7                              |
+| Estado    | Zustand (com persistência em `localStorage`) |
+| Deploy    | Vercel                                       |
 
 Este projeto é 100% front-end na sua versão original (sem backend, banco de dados ou autenticação real, funcionando no navegador).
 
-> [!IMPORTANT]
+> [!IMPORTANTE]
 > **Nota sobre o Backend neste repositório:** A versão original do QArena não possuía backend, mas, para fins de treinamento, prática de testes de integração/API e crescimento técnico, uma camada de **Backend** e **testes de BE** estão sendo adicionados a esta cópia do repositório.
 
 ## Rodando localmente
@@ -80,8 +80,8 @@ yarn build
 
 Este repositório expande o QArena com uma suíte de automação focada em boas práticas de arquitetura de testes:
 
-- **Front-End / E2E (Playwright + TypeScript):** Padrão *App Actions* + fixtures customizadas (`app`), múltiplos perfis de sessão pré-autenticados via `storageState` (`setup:user`, `setup:orders`, `setup:lowCredit`) e execução paralela.
-- **Back-End / API *(em implementação)*:** Camada de backend adicionada para prática de testes de contrato, regras de negócio, autenticação e integração FE ↔ BE.
+- **Front-End / E2E (Playwright + TypeScript):** Padrão _App Actions_ + fixtures customizadas (`app`), múltiplos perfis de sessão pré-autenticados via `storageState` (`setup:user`, `setup:orders`, `setup:lowCredit`) e execução paralela.
+- **Back-End / API _(em implementação)_:** Camada de backend adicionada para prática de testes de contrato, regras de negócio, autenticação e integração FE ↔ BE.
 - **Roadmap de Automação:** Acompanhe o progresso e os cenários cobertos em [`docs/qa_automation_roadmap.md`](./docs/qa_automation_roadmap.md).
 
 ### Executando os testes
